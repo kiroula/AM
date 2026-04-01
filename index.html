@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alumni Meet 2026 — Birla Institute of Applied Sciences</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #f7f5f0; --deep: #eeeae2; --card: #ffffff;
+    --border: rgba(0,0,0,0.08); --gold: #a8832a; --gold-light: #c9a84c;
+    --gold-dim: rgba(168,131,42,0.1); --blue: #1a45cc; --blue-light: #2a5cff;
+    --blue-dim: rgba(26,69,204,0.08); --white: #1a1814; --muted: rgba(26,24,20,0.5);
+    --green: #16a34a; --green-dim: rgba(22,163,74,0.08);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --display: 'Bebas Neue', sans-serif; --sans: 'DM Sans', sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--black); color: var(--white); font-family: var(--sans); font-weight: 300; overflow-x: hidden; }
+  body::before { content:''; position:fixed; inset:0; z-index:9999; pointer-events:none; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E"); opacity:0.3; }
+
+  /* NAV */
+  nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:1.2rem 4rem; background:linear-gradient(to bottom,rgba(247,245,240,0.97),transparent); transition:backdrop-filter 0.3s,background 0.3s; }
+  nav.scrolled { background:rgba(247,245,240,0.96); backdrop-filter:blur(12px); box-shadow:0 1px 0 var(--border); }
+  .nav-logo { font-family:var(--serif); font-size:1.1rem; font-weight:600; color:var(--white); }
+  .nav-logo span { color:var(--gold); }
+  .nav-links { display:flex; gap:2.5rem; list-style:none; }
+  .nav-links a { color:var(--muted); text-decoration:none; font-size:0.8rem; letter-spacing:0.12em; text-transform:uppercase; transition:color 0.2s; }
+  .nav-links a:hover { color:var(--gold); }
+  .nav-cta { padding:0.55rem 1.4rem; background:var(--gold); color:#fff; border:none; border-radius:2px; font-family:var(--sans); font-size:0.75rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; cursor:pointer; text-decoration:none; transition:all 0.2s; }
+  .nav-cta:hover { background:var(--gold-light); }
+  #musicBtn { background:none; border:1px solid rgba(0,0,0,0.15); color:var(--muted); border-radius:100px; padding:0.4rem 0.9rem; font-size:0.7rem; cursor:pointer; transition:all 0.2s; }
+  #musicBtn:hover { border-color:var(--gold); color:var(--gold); }
+  .hamburger { display:none; background:none; border:none; cursor:pointer; padding:0.5rem; }
+  .hamburger span { display:block; width:22px; height:1.5px; background:var(--white); margin:5px 0; }
+
+
+
+  /* HERO */
+  #hero { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; overflow:hidden; padding:8rem 2rem 4rem; text-align:center; }
+  .hero-bg { position:absolute; inset:0; background:radial-gradient(ellipse 80% 60% at 50% 30%,rgba(26,69,204,0.07) 0%,transparent 60%),radial-gradient(ellipse 50% 40% at 80% 70%,rgba(168,131,42,0.06) 0%,transparent 50%),var(--black); }
+  .hero-grid { position:absolute; inset:0; background-image:linear-gradient(rgba(0,0,0,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,0.04) 1px,transparent 1px); background-size:60px 60px; mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 70%); }
+  .hero-eyebrow { position:relative; font-size:0.7rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--gold); margin-bottom:1.5rem; opacity:0; animation:fadeUp 0.8s 0.2s forwards; }
+  .hero-title { position:relative; font-family:var(--display); font-size:clamp(5rem,14vw,13rem); line-height:0.88; color:var(--white); opacity:0; animation:fadeUp 0.8s 0.35s forwards; }
+  .hero-title .line2 { color:var(--gold); }
+  .hero-tagline { position:relative; font-family:var(--serif); font-size:clamp(1.3rem,3vw,2rem); font-style:italic; color:var(--muted); margin-top:1.2rem; opacity:0; animation:fadeUp 0.8s 0.5s forwards; }
+  .hero-dates { position:relative; display:flex; gap:1.5rem; align-items:center; margin-top:3rem; opacity:0; animation:fadeUp 0.8s 0.65s forwards; flex-wrap:wrap; justify-content:center; }
+  .date-pill { padding:0.7rem 1.5rem; border:1px solid var(--border); border-radius:100px; font-size:0.78rem; letter-spacing:0.1em; text-transform:uppercase; }
+  .date-pill.fest { border-color:rgba(26,69,204,0.3); color:var(--blue); background:var(--blue-dim); }
+  .date-pill.alumni { border-color:rgba(168,131,42,0.35); color:var(--gold); background:var(--gold-dim); }
+  .date-pill .label { opacity:0.6; margin-right:0.4rem; }
+  .hero-cta { position:relative; margin-top:2.5rem; opacity:0; animation:fadeUp 0.8s 0.8s forwards; }
+  .btn-primary { display:inline-flex; align-items:center; gap:0.7rem; padding:1rem 2.5rem; background:var(--gold); color:#fff; border:none; border-radius:3px; font-family:var(--sans); font-weight:600; font-size:0.85rem; letter-spacing:0.12em; text-transform:uppercase; cursor:pointer; text-decoration:none; transition:all 0.25s; box-shadow:0 4px 20px rgba(168,131,42,0.25); }
+  .btn-primary:hover { background:var(--gold-light); transform:translateY(-2px); }
+  .hero-scroll { position:absolute; bottom:2.5rem; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:0.5rem; font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); opacity:0; animation:fadeUp 0.8s 1.2s forwards; }
+  .scroll-line { width:1px; height:50px; background:linear-gradient(to bottom,var(--gold),transparent); animation:scrollLine 2s 1.5s infinite; }
+
+  /* SECTIONS */
+  section { padding:7rem 0; }
+  .container { max-width:1200px; margin:0 auto; padding:0 4rem; }
+  .section-label { font-size:0.65rem; letter-spacing:0.28em; text-transform:uppercase; color:var(--gold); margin-bottom:1rem; }
+  .section-title { font-family:var(--serif); font-size:clamp(2.5rem,5vw,4rem); font-weight:300; line-height:1.1; color:var(--white); }
+  .section-title em { font-style:italic; color:var(--gold); }
+  .section-divider { width:60px; height:1px; background:linear-gradient(to right,var(--gold),transparent); margin:1.5rem 0 2rem; }
+
+  /* ABOUT */
+  #about { background:var(--deep); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+  .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
+  .about-text p { font-family:var(--serif); font-size:1.25rem; line-height:1.75; color:var(--muted); margin-bottom:1.5rem; }
+  .about-text p strong { color:var(--white); font-weight:600; }
+  .about-cards { display:flex; flex-direction:column; gap:1rem; }
+  .about-card { padding:1.5rem; border:1px solid var(--border); border-radius:6px; background:var(--card); position:relative; overflow:hidden; transition:border-color 0.2s; box-shadow:0 2px 12px rgba(0,0,0,0.04); }
+  .about-card:hover { border-color:rgba(168,131,42,0.3); }
+  .about-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; }
+  .about-card.fest::before { background:var(--blue); }
+  .about-card.alumni-day::before { background:var(--gold); }
+  .about-card .card-date { font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase; margin-bottom:0.5rem; }
+  .about-card.fest .card-date { color:var(--blue); }
+  .about-card.alumni-day .card-date { color:var(--gold); }
+  .about-card h3 { font-weight:600; font-size:1rem; margin-bottom:0.4rem; color:var(--white); }
+  .about-card p { font-size:0.85rem; color:var(--muted); line-height:1.6; }
+
+  /* COUNTDOWN */
+  #countdown { padding:5rem 0; background:linear-gradient(to right,rgba(26,69,204,0.05),rgba(168,131,42,0.05)); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+  .countdown-wrapper { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:0.5rem; }
+  .countdown-label { font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); text-align:center; margin-bottom:2rem; }
+  .countdown-unit { text-align:center; padding:1.5rem 2rem; border:1px solid var(--border); border-radius:4px; background:var(--card); min-width:100px; box-shadow:0 2px 12px rgba(0,0,0,0.04); }
+  .countdown-num { font-family:var(--display); font-size:3.5rem; line-height:1; color:var(--gold); }
+  .countdown-tag { font-size:0.65rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--muted); margin-top:0.4rem; }
+  .countdown-sep { font-family:var(--display); font-size:3rem; color:rgba(0,0,0,0.15); padding:1.5rem 0.5rem; }
+
+  /* TIMELINE */
+  #timeline { background:var(--black); }
+  .timeline-header { text-align:center; margin-bottom:5rem; }
+  .days-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:2px; }
+  .day-col { background:var(--card); padding:2.5rem 2rem; border:1px solid var(--border); transition:border-color 0.2s; }
+  .day-col:hover { border-color:rgba(168,131,42,0.25); }
+  .day-col:last-child { border-color:rgba(168,131,42,0.2); background:linear-gradient(135deg,#fff,rgba(168,131,42,0.03)); }
+  .day-number { font-family:var(--display); font-size:4rem; line-height:1; opacity:0.1; margin-bottom:0.5rem; }
+  .day-col:nth-child(1) .day-number,.day-col:nth-child(2) .day-number { color:var(--blue); }
+  .day-col:nth-child(3) .day-number { color:var(--gold); }
+  .day-date { font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; margin-bottom:0.3rem; }
+  .day-col:nth-child(1) .day-date,.day-col:nth-child(2) .day-date { color:var(--blue); }
+  .day-col:nth-child(3) .day-date { color:var(--gold); }
+  .day-title { font-family:var(--serif); font-size:1.4rem; font-weight:600; margin-bottom:1.5rem; color:var(--white); }
+  .day-events { list-style:none; display:flex; flex-direction:column; gap:0.8rem; }
+  .day-events li { display:flex; align-items:flex-start; gap:0.8rem; font-size:0.85rem; color:var(--muted); line-height:1.4; }
+  .day-events li::before { content:''; width:5px; height:5px; border-radius:50%; flex-shrink:0; margin-top:0.45em; background:var(--blue); }
+  .day-col:last-child .day-events li::before { background:var(--gold); }
+  .special-badge { display:inline-block; margin-top:1.5rem; padding:0.3rem 0.8rem; background:var(--gold-dim); border:1px solid rgba(168,131,42,0.3); border-radius:100px; font-size:0.65rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); }
+
+  /* WHY */
+  #why { background:var(--deep); }
+  .why-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; margin-top:3rem; }
+  .why-item { padding:2.5rem 2rem; border:1px solid var(--border); background:var(--card); transition:all 0.25s; }
+  .why-item:hover { border-color:rgba(168,131,42,0.2); box-shadow:0 4px 20px rgba(0,0,0,0.06); }
+  .why-icon { font-size:2rem; margin-bottom:1rem; }
+  .why-item h3 { font-family:var(--serif); font-size:1.2rem; font-weight:600; margin-bottom:0.5rem; color:var(--white); }
+  .why-item p { font-size:0.82rem; color:var(--muted); line-height:1.65; }
+
+  /* GALLERY */
+  .gallery-card {
+  width: 250px;
+  height: 180px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.gallery-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.gallery-card-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* makes it look clean */
+  display: block;
+}
+
+/* Text overlay */
+.gallery-card-inner span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 10px;
+  color: white;
+  font-size: 14px;
+  background: rgba(0, 0, 0, 0.5);
+}
+  #gallery { background:var(--black); overflow:hidden; }
+  .gallery-header { margin-bottom:3rem; }
+  .gallery-track { display:flex; gap:1rem; animation:slide 35s linear infinite; width:max-content; }
+  .gallery-track:hover { animation-play-state:paused; }
+  .gallery-card { width:280px; height:200px; flex-shrink:0; border-radius:4px; overflow:hidden; border:1px solid var(--border); }
+  .gallery-card-inner { width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-style:italic; font-size:0.9rem; color:var(--muted); }
+  .gallery-card:nth-child(odd) .gallery-card-inner { background:linear-gradient(135deg,#ede9e0,#e5e0d5); }
+  .gallery-card:nth-child(even) .gallery-card-inner { background:linear-gradient(135deg,#e8e4db,#ede9e0); }
+  .gallery-card-inner span { padding:1rem; text-align:center; line-height:1.5; opacity:0.6; }
+
+  /* REGISTER */
+  #register { background:var(--deep); border-top:1px solid var(--border); }
+  .register-layout { display:grid; grid-template-columns:1fr 1.6fr; gap:5rem; align-items:start; }
+  .register-info { position:sticky; top:8rem; }
+  .register-info p { font-family:var(--serif); font-size:1.1rem; color:var(--muted); line-height:1.7; margin-top:1rem; }
+  .register-meta { margin-top:2rem; padding:1.5rem; border:1px solid var(--border); border-radius:4px; background:var(--card); box-shadow:0 2px 12px rgba(0,0,0,0.04); }
+  .register-meta h4 { font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin-bottom:1rem; }
+  .register-meta ul { list-style:none; display:flex; flex-direction:column; gap:0.6rem; }
+  .register-meta li { font-size:0.82rem; color:var(--muted); display:flex; gap:0.5rem; }
+  .register-meta li::before { content:'→'; color:var(--gold); }
+
+  /* STEP INDICATOR */
+  .step-indicator { display:flex; background:var(--card); border:1px solid var(--border); border-radius:8px; overflow:hidden; margin-bottom:2rem; box-shadow:0 2px 12px rgba(0,0,0,0.04); }
+  .step-item { flex:1; padding:1rem 0.5rem; text-align:center; border-right:1px solid var(--border); transition:all 0.3s; }
+  .step-item:last-child { border-right:none; }
+  .step-num { width:28px; height:28px; border-radius:50%; background:var(--deep); border:2px solid var(--border); color:var(--muted); font-size:0.75rem; font-weight:700; display:flex; align-items:center; justify-content:center; margin:0 auto 0.4rem; transition:all 0.3s; }
+  .step-label { font-size:0.65rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); transition:all 0.3s; }
+  .step-item.active .step-num { background:var(--gold); border-color:var(--gold); color:#fff; }
+  .step-item.active .step-label { color:var(--gold); font-weight:600; }
+  .step-item.done .step-num { background:var(--green); border-color:var(--green); color:#fff; }
+  .step-item.done .step-label { color:var(--green); }
+
+  /* FORM */
+  .form-step { display:none; }
+  .form-step.active { display:block; }
+  .form-section { margin-bottom:2.5rem; }
+  .form-section-title { font-size:0.65rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--gold); margin-bottom:1.2rem; padding-bottom:0.8rem; border-bottom:1px solid var(--border); }
+  .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  .form-grid.full { grid-template-columns:1fr; }
+  .form-group { display:flex; flex-direction:column; gap:0.4rem; }
+  .form-group label { font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); }
+  .form-group input,.form-group select,.form-group textarea { background:var(--card); border:1px solid var(--border); border-radius:3px; padding:0.75rem 1rem; color:var(--white); font-family:var(--sans); font-size:0.9rem; transition:border-color 0.2s; -webkit-appearance:none; width:100%; }
+  .form-group input:focus,.form-group select:focus,.form-group textarea:focus { outline:none; border-color:var(--gold); box-shadow:0 0 0 3px var(--gold-dim); }
+  .form-group select option { background:var(--card); color:var(--white); }
+  .form-group textarea { resize:vertical; min-height:100px; }
+  .radio-group { display:flex; gap:0.7rem; flex-wrap:wrap; }
+  .radio-opt { display:flex; align-items:center; gap:0.5rem; padding:0.5rem 1rem; border:1px solid var(--border); border-radius:3px; cursor:pointer; font-size:0.82rem; color:var(--muted); transition:all 0.15s; user-select:none; background:var(--card); }
+  .radio-opt input { display:none; }
+  .radio-opt.selected { border-color:var(--gold); color:var(--gold); background:var(--gold-dim); }
+  .field-error { font-size:0.7rem; color:#dc2626; margin-top:0.2rem; display:none; }
+  .form-group.has-error input,.form-group.has-error select { border-color:#dc2626; }
+  .form-group.has-error .field-error { display:block; }
+
+  /* STEP NAV */
+  .step-nav { display:flex; gap:1rem; margin-top:2rem; }
+  .btn-next { flex:1; padding:1rem; background:var(--gold); color:#fff; border:none; border-radius:3px; font-family:var(--sans); font-weight:600; font-size:0.85rem; letter-spacing:0.12em; text-transform:uppercase; cursor:pointer; transition:all 0.25s; }
+  .btn-next:hover { background:var(--gold-light); transform:translateY(-1px); }
+  .btn-back { padding:1rem 1.5rem; background:transparent; color:var(--muted); border:1px solid var(--border); border-radius:3px; font-family:var(--sans); font-size:0.82rem; cursor:pointer; transition:all 0.2s; }
+  .btn-back:hover { border-color:var(--gold); color:var(--gold); }
+
+  /* PAYMENT GATE */
+  .payment-gate { border:1px solid var(--border); border-radius:10px; overflow:hidden; background:var(--card); box-shadow:0 4px 24px rgba(0,0,0,0.06); }
+  .payment-gate-header { background:linear-gradient(135deg,var(--gold-dim),rgba(168,131,42,0.03)); border-bottom:1px solid rgba(168,131,42,0.15); padding:1.5rem 2rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+  .payment-gate-header h3 { font-family:var(--serif); font-size:1.4rem; font-weight:600; color:var(--white); }
+  .payment-gate-header p { font-size:0.8rem; color:var(--muted); margin-top:0.2rem; }
+  .amount-badge { font-family:var(--display); font-size:2.2rem; color:var(--gold); line-height:1; background:var(--gold-dim); border:1px solid rgba(168,131,42,0.3); border-radius:6px; padding:0.4rem 1rem; }
+  .payment-gate-body { padding:2rem; }
+
+  /* QR */
+  .qr-section { display:flex; gap:2rem; align-items:flex-start; padding:1.5rem; background:var(--deep); border-radius:8px; margin-bottom:1.5rem; }
+  .qr-image-wrap { flex-shrink:0; width:160px; height:160px; border:2px solid var(--border); border-radius:0px; background:#fff; padding:8px; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 12px rgba(0,0,0,0.08); }
+  .qr-image-wrap img { width:100%; height:100%; object-fit:contain; display:block; }
+  .qr-missing { display:none; flex-direction:column; align-items:center; justify-content:center; text-align:center; font-size:0.7rem; color:var(--muted); line-height:1.6; width:100%; }
+  .qr-missing span { font-size:2rem; display:block; margin-bottom:0.4rem; }
+  .qr-instructions { flex:1; min-width:0; }
+  .qr-instructions h4 { font-size:0.75rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); margin-bottom:0.8rem; }
+  .qr-steps { list-style:none; display:flex; flex-direction:column; gap:0.7rem; }
+  .qr-steps li { display:flex; gap:0.8rem; align-items:flex-start; font-size:0.84rem; color:var(--muted); line-height:1.5; }
+  .qr-step-num { width:22px; height:22px; border-radius:50%; background:var(--gold); color:#fff; font-size:0.7rem; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px; }
+  .qr-steps li strong { color:var(--white); }
+
+  /* PROOF */
+  .payment-proof { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.5rem; }
+  .upload-area { border:2px dashed var(--border); border-radius:6px; padding:1.2rem; text-align:center; cursor:pointer; transition:all 0.2s; background:var(--deep); position:relative; min-height:100px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .upload-area:hover { border-color:var(--gold); background:var(--gold-dim); }
+  .upload-area.uploaded { border-color:var(--green); border-style:solid; background:var(--green-dim); }
+  .upload-area input[type="file"] { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%; }
+  .upload-icon { font-size:1.5rem; margin-bottom:0.4rem; }
+  .upload-label { font-size:0.75rem; color:var(--muted); }
+  .upload-label strong { color:var(--white); display:block; margin-bottom:0.2rem; font-size:0.78rem; }
+  .upload-preview { width:100%; max-height:80px; object-fit:cover; border-radius:4px; display:none; margin-top:0.5rem; }
+  .upload-success { color:var(--green); font-size:0.78rem; font-weight:600; display:none; margin-top:0.3rem; }
+  #screenshot-error { font-size:0.7rem; color:#dc2626; margin-top:0.3rem; display:none; }
+
+  /* REFUND POLICY */
+  .refund-policy { padding:1.2rem; border:1px solid rgba(26,69,204,0.18); border-radius:4px; background:rgba(26,69,204,0.05); margin-bottom:1.5rem; }
+  .refund-policy h4 { font-size:0.7rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--blue); margin-bottom:0.8rem; }
+  .refund-policy ul { list-style:none; display:flex; flex-direction:column; gap:0.5rem; }
+  .refund-policy li { font-size:0.78rem; color:var(--muted); display:flex; gap:0.5rem; line-height:1.5; }
+  .refund-policy li::before { content:'•'; color:var(--blue); flex-shrink:0; }
+
+  /* CONSENT + SUBMIT */
+  .consent-check { display:flex; gap:0.8rem; align-items:flex-start; padding:1rem; border:1px solid var(--border); border-radius:4px; cursor:pointer; margin-bottom:1.5rem; background:var(--card); }
+  .consent-check input[type="checkbox"] { width:16px; height:16px; flex-shrink:0; margin-top:2px; accent-color:var(--gold); cursor:pointer; }
+  .consent-check span { font-size:0.8rem; color:var(--muted); line-height:1.6; }
+  .btn-submit { width:100%; padding:1.1rem; background:var(--gold); color:#fff; border:none; border-radius:3px; cursor:pointer; font-family:var(--sans); font-weight:600; font-size:0.85rem; letter-spacing:0.12em; text-transform:uppercase; transition:all 0.25s; }
+  .btn-submit:hover:not(:disabled) { background:var(--gold-light); transform:translateY(-1px); }
+  .btn-submit:disabled { opacity:0.35; cursor:not-allowed; transform:none; }
+  .submit-note { text-align:center; font-size:0.72rem; color:var(--muted); margin-top:0.8rem; line-height:1.5; }
+
+  /* CONFIRMATION */
+  #confirmation { display:none; min-height:100vh; align-items:center; justify-content:center; background:var(--black); padding:4rem 2rem; }
+  #confirmation.visible { display:flex; }
+  .confirm-card { max-width:580px; width:100%; text-align:center; padding:3.5rem 2.5rem; border:1px solid rgba(168,131,42,0.3); border-radius:12px; background:var(--card); box-shadow:0 8px 40px rgba(0,0,0,0.08); }
+  .confirm-icon { font-size:3.5rem; margin-bottom:1rem; }
+  .pending-tag { display:inline-flex; align-items:center; gap:0.4rem; padding:0.35rem 0.9rem; background:rgba(234,179,8,0.1); border:1px solid rgba(234,179,8,0.3); border-radius:100px; font-size:0.7rem; font-weight:600; color:#92400e; margin-bottom:1rem; }
+  .confirm-card h2 { font-family:var(--serif); font-size:2.5rem; font-weight:300; margin-bottom:0.8rem; color:var(--white); }
+  .confirm-card > p { font-size:0.88rem; color:var(--muted); line-height:1.7; margin-bottom:0.6rem; }
+  .confirm-id { display:inline-block; padding:0.8rem 2rem; margin:1.2rem 0 0.4rem; border:1px solid rgba(168,131,42,0.4); border-radius:3px; font-family:var(--display); font-size:1.5rem; letter-spacing:0.1em; color:var(--gold); background:var(--gold-dim); }
+  .confirm-reg-label { font-size:0.7rem; color:var(--muted); letter-spacing:0.1em; margin-bottom:1.5rem; display:block; }
+  .confirm-steps { background:var(--deep); border-radius:8px; padding:1.2rem 1.5rem; margin:1.5rem 0; text-align:left; }
+  .confirm-steps h4 { font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin-bottom:0.8rem; }
+  .confirm-steps ul { list-style:none; display:flex; flex-direction:column; gap:0.5rem; }
+  .confirm-steps li { font-size:0.8rem; color:var(--muted); display:flex; gap:0.6rem; }
+  .confirm-steps li::before { content:'→'; color:var(--gold); }
+
+  /* FOOTER */
+  footer { background:var(--deep); border-top:1px solid var(--border); padding:4rem 0 2rem; }
+  .footer-top { display:grid; grid-template-columns:2fr 1fr 1fr; gap:4rem; padding:0 4rem; max-width:1200px; margin:0 auto 3rem; }
+  .footer-brand-name { font-family:var(--serif); font-size:1.4rem; font-weight:600; margin-bottom:0.5rem; color:var(--white); }
+  .footer-brand-name span { color:var(--gold); }
+  .footer-brand p { font-size:0.82rem; color:var(--muted); line-height:1.7; margin-top:0.5rem; }
+  .footer-col h4 { font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin-bottom:1.2rem; }
+  .footer-col ul { list-style:none; display:flex; flex-direction:column; gap:0.6rem; }
+  .footer-col li a { font-size:0.82rem; color:var(--muted); text-decoration:none; transition:color 0.15s; }
+  .footer-col li a:hover { color:var(--white); }
+  .footer-bottom { border-top:1px solid var(--border); padding:1.5rem 4rem; max-width:1200px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; }
+  .footer-bottom p { font-size:0.75rem; color:var(--muted); }
+  .social-links { display:flex; gap:1.5rem; }
+  .social-links a { font-size:0.75rem; color:var(--muted); text-decoration:none; transition:color 0.2s; letter-spacing:0.1em; text-transform:uppercase; }
+  .social-links a:hover { color:var(--gold); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes scrollLine { 0%,100%{opacity:0;transform:scaleY(0.3)} 50%{opacity:1;transform:scaleY(1)} }
+  @keyframes slide { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+  .fade-in-up { opacity:0; transform:translateY(30px); transition:opacity 0.7s ease,transform 0.7s ease; }
+  .fade-in-up.visible { opacity:1; transform:translateY(0); }
+
+  /* RESPONSIVE */
+  @media(max-width:900px){
+    nav{padding:1rem 2rem;} .nav-links,.nav-cta{display:none;} .hamburger{display:block;}
+    .container{padding:0 2rem;} .about-grid,.register-layout{grid-template-columns:1fr; gap:3rem;}
+    .days-grid{grid-template-columns:1fr;} .why-grid{grid-template-columns:1fr 1fr;}
+    .register-info{position:static;} .form-grid{grid-template-columns:1fr;}
+    .footer-top{grid-template-columns:1fr; gap:2rem; padding:0 2rem;} .footer-bottom{padding:1.5rem 2rem;}
+    .qr-section{flex-direction:column; align-items:center;} .qr-image-wrap{width:180px;height:180px;}
+    .payment-proof{grid-template-columns:1fr;} .payment-gate-header{flex-direction:column;}
+  }
+  @media(max-width:600px){
+    .why-grid{grid-template-columns:1fr;} .countdown-unit{min-width:70px;padding:1rem;} .countdown-num{font-size:2.5rem;}
+    .countdown-sep{font-size:2rem;} .hero-dates{flex-direction:column;gap:0.8rem;}
+    .step-label{font-size:0.55rem;letter-spacing:0;} .step-nav{flex-direction:column-reverse;}
+    .payment-gate-body{padding:1.2rem;} .confirm-card{padding:2rem 1.2rem;}
+  }
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" loop><source src="music.mp3" type="audio/mpeg"></audio>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-logo">BIAS <span>Alumni</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li><li><a href="#timeline">Schedule</a></li>
+    <li><a href="#why">Why Attend</a></li><li><a href="#gallery">Memories</a></li>
+    <li><a href="#register">Register</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:0.8rem;">
+    <button id="musicBtn" onclick="toggleMusic()">🎵 Music</button>
+    <a href="#register" class="nav-cta">Register Now</a>
+  </div>
+  <button class="hamburger" id="hamBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div><div class="hero-grid"></div>
+  <p class="hero-eyebrow">Birla Institute of Applied Sciences · Bhimtal</p>
+  <h1 class="hero-title">ALUMNI<br><span class="line2">MEET 2026</span></h1>
+  <p class="hero-tagline">Relive. Reconnect. Reignite.</p>
+  <div class="hero-dates">
+    <div class="date-pill fest"><span class="label">Annual Fest</span>16 – 17 April 2026</div>
+    <div class="date-pill alumni"><span class="label">Alumni Day</span>18 April 2026</div>
+  </div>
+  <div class="hero-cta">
+    <a href="#register" class="btn-primary">Register Now <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+  <div class="hero-scroll"><div class="scroll-line"></div>Scroll</div>
+</section>
+
+<!-- COUNTDOWN -->
+<div id="countdown">
+  <div class="container">
+    <p class="countdown-label">Alumni Meet begins in</p>
+    <div class="countdown-wrapper">
+      <div class="countdown-unit"><div class="countdown-num" id="cd-days">--</div><div class="countdown-tag">Days</div></div>
+      <div class="countdown-sep">:</div>
+      <div class="countdown-unit"><div class="countdown-num" id="cd-hours">--</div><div class="countdown-tag">Hours</div></div>
+      <div class="countdown-sep">:</div>
+      <div class="countdown-unit"><div class="countdown-num" id="cd-mins">--</div><div class="countdown-tag">Mins</div></div>
+      <div class="countdown-sep">:</div>
+      <div class="countdown-unit"><div class="countdown-num" id="cd-secs">--</div><div class="countdown-tag">Secs</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text fade-in-up">
+        <p class="section-label">About the Event</p>
+        <h2 class="section-title">Three days.<br><em>A lifetime of memories.</em></h2>
+        <div class="section-divider"></div>
+        <p>Alumni Meet 2026 is a homecoming celebration that bridges the past and the present — reconnecting <strong>Birla Institute of Applied Sciences</strong> alumni with their alma mater, their batchmates, and the spirit that shaped them.</p>
+        <p>Experience the <strong>Annual Fest on 16 & 17 April</strong> — immerse yourself in the vibrant campus life. Then join us for a <strong>dedicated Alumni Day on 18 April</strong>, filled with performances, interactions, and the warmth of shared memories.</p>
+      </div>
+      <div class="about-cards fade-in-up">
+        <div class="about-card fest"><div class="card-date">16 – 17 April 2026</div><h3>Annual Fest — Open Campus Days</h3><p>Witness the energy of the campus. Attend cultural events, interact with current students, and relive the spirit of college life.</p></div>
+        <div class="about-card alumni-day"><div class="card-date">18 April 2026</div><h3>Alumni Meet — Dedicated Day</h3><p>A special evening curated exclusively for alumni: lamp lighting, performances, games, networking dinner, and heartfelt reunions.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="container">
+    <div class="timeline-header fade-in-up">
+      <p class="section-label">Event Schedule</p>
+      <h2 class="section-title">Three days of<br><em>celebration & connection</em></h2>
+    </div>
+    <div class="days-grid fade-in-up">
+      <div class="day-col"><div class="day-number">01</div><div class="day-date">16 April 2026 · Wednesday</div><div class="day-title">Annual Fest — Day One</div><ul class="day-events"><li>Inauguration Ceremony</li><li>Cultural Performances</li><li>Open Campus Experience</li><li>Technical Events & Competitions</li><li>Food & Art Stalls</li></ul></div>
+      <div class="day-col"><div class="day-number">02</div><div class="day-date">17 April 2026 · Thursday</div><div class="day-title">Annual Fest — Day Two</div><ul class="day-events"><li>Music & Dance Events</li><li>Sports Activities</li><li>Alumni Open Interaction (Day)</li><li>Evening Cultural Show</li><li>Night Campus Walk</li></ul></div>
+      <div class="day-col"><div class="day-number">03</div><div class="day-date">18 April 2026 · Friday</div><div class="day-title">Alumni Meet Day</div><ul class="day-events"><li>Lamp Lighting Ceremony</li><li>Welcome Address by Director</li><li>Cultural Performances</li><li>Alumni Interaction & Panel</li><li>Antakshari & Tambola</li><li>Gala Dinner & Networking</li></ul><span class="special-badge">Exclusive Alumni Day</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY ATTEND -->
+<section id="why">
+  <div class="container">
+    <div class="fade-in-up"><p class="section-label">Why Attend</p><h2 class="section-title">Five reasons to<br><em>come back home</em></h2></div>
+    <div class="why-grid fade-in-up">
+      <div class="why-item"><div class="why-icon">🤝</div><h3>Reconnect with Batchmates</h3><p>Pick up from where you left off. Old friendships, renewed conversations, and bonds that time could never fade.</p></div>
+      <div class="why-item"><div class="why-icon">🌐</div><h3>Network with Alumni</h3><p>Engage with a powerful community of BIAS alumni spread across industries, roles, and geographies.</p></div>
+      <div class="why-item"><div class="why-icon">📚</div><h3>Meet Faculty & Staff</h3><p>Reconnect with the mentors and professors who shaped your journey and played a role in your success.</p></div>
+      <div class="why-item"><div class="why-icon">🏛️</div><h3>Relive College Life</h3><p>Walk the same corridors, breathe the same air. The campus hasn't forgotten you — come back and feel it.</p></div>
+      <div class="why-item"><div class="why-icon">🌟</div><h3>Be Part of the Legacy</h3><p>Your story is part of BIAS's history. Inspire current students, share your journey, and carry the legacy forward.</p></div>
+      <div class="why-item"><div class="why-icon">🎉</div><h3>Experience the Fest</h3><p>Witness the vibrant Annual Fest — see how the culture you once built continues to thrive and evolve.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="container"><div class="gallery-header fade-in-up"><p class="section-label">Memories</p><h2 class="section-title">The moments that<br><em>never really left</em></h2></div></div>
+  <div style="overflow:hidden;padding:2rem 0;">
+    <div class="gallery-track">
+      <div class="gallery-card">
+  <div class="gallery-card-inner">
+    <img src="images/1.jpeg">
+  </div>
+</div>  
+<div class="gallery-card">
+  <div class="gallery-card-inner">
+    <img src="images/2.jpeg">
+  </div>
+</div>  
+<div class="gallery-card">
+  <div class="gallery-card-inner">
+    <img src="images/3.jpeg">
+  </div>
+</div>  
+<div class="gallery-card">
+  <div class="gallery-card-inner">
+    <img src="images/4.jpeg">
+  </div>
+</div>  
+<div class="gallery-card">
+  <div class="gallery-card-inner">
+    <img src="images/5.jpeg">
+  </div>
+</div>  
+<div class="gallery-card">
+  <div class="gallery-card-inner">
+    <img src="images/6.jpeg">
+  </div>
+</div>  
+<div class="gallery-card">
+  <div class="gallery-card-inner">
+    <img src="images/7.jpeg">
+  </div>
+</div>  
+<div class="gallery-card">
+  <div class="gallery-card-inner">
+    <img src="images/8.jpeg">
+  </div>
+</div>  
+<div class="gallery-card">
+  <div class="gallery-card-inner">
+    <img src="images/9.jpeg">
+  </div>
+</div>  
+<div class="gallery-card">
+  <div class="gallery-card-inner">
+    <img src="images/10.jpeg">
+  </div>
+</div>  
+<div class="gallery-card">
+  <div class="gallery-card-inner">
+    <img src="images/11.jpeg">
+  </div>
+</div>  
+<div class="gallery-card">
+  <div class="gallery-card-inner">
+    <img src="images/12.jpeg">
+  </div>
+</div>  
+<div class="gallery-card">
+  <div class="gallery-card-inner">
+    <img src="images/13.jpeg">
+  </div>
+</div>  
+<div class="gallery-card">
+  <div class="gallery-card-inner">
+    <img src="images/14.jpeg">
+  </div>
+</div>   
+    </div>
+  </div>
+</section>
+
+<!-- REGISTRATION — MULTI-STEP -->
+<section id="register">
+  <div class="container">
+    <div class="register-layout">
+
+      <div class="register-info fade-in-up">
+        <p class="section-label">Registration</p>
+        <h2 class="section-title">Secure your<br><em>seat at home</em></h2>
+        <div class="section-divider"></div>
+        <p>Fill your details, pay ₹100 via UPI, upload payment proof — and you're in. We verify within 24 hours.</p>
+        <div class="register-meta">
+          <h4>Registration Includes</h4>
+          <ul>
+            <li>Access to Fest on 16 & 17 April</li>
+            <li>Exclusive Alumni Day on 18 April</li>
+            <li>Gala Dinner & Networking</li>
+            <li>Entry pass & QR verification</li>
+            <li>Refund upon physical attendance</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="fade-in-up">
+        <!-- STEP INDICATOR -->
+        <div class="step-indicator">
+          <div class="step-item active" id="si-1"><div class="step-num" id="sn-1">1</div><div class="step-label">Your Details</div></div>
+          <div class="step-item" id="si-2"><div class="step-num" id="sn-2">2</div><div class="step-label">Pay & Verify</div></div>
+          <div class="step-item" id="si-3"><div class="step-num" id="sn-3">3</div><div class="step-label">Done</div></div>
+        </div>
+
+        <form id="regForm" onsubmit="handleSubmit(event)" novalidate>
+
+          <!-- ══ STEP 1: Details ══ -->
+          <div class="form-step active" id="step1">
+            <div class="form-section">
+              <div class="form-section-title">Personal Information</div>
+              <div class="form-grid">
+                <div class="form-group" id="grp-name"><label>Full Name *</label><input type="text" id="f-name" name="name" placeholder="Your full name"><span class="field-error">Please enter your full name</span></div>
+                <div class="form-group" id="grp-email"><label>Email ID *</label><input type="email" id="f-email" name="email" placeholder="you@example.com"><span class="field-error">Please enter a valid email</span></div>
+                <div class="form-group" id="grp-phone"><label>Phone Number *</label><input type="tel" id="f-phone" name="phone" placeholder="+91 XXXXX XXXXX"><span class="field-error">Please enter your phone number</span></div>
+                <div class="form-group" id="grp-city"><label>Current City *</label><input type="text" id="f-city" name="city" placeholder="City you're based in"><span class="field-error">Please enter your city</span></div>
+              </div>
+            </div>
+            <div class="form-section">
+              <div class="form-section-title">Academic Details</div>
+              <div class="form-grid">
+                <div class="form-group" id="grp-batch"><label>Graduation Batch *</label><input type="text" id="f-batch" name="batch" placeholder="e.g. 2016–2020"><span class="field-error">Please enter your batch</span></div>
+                <div class="form-group" id="grp-dept"><label>Department *</label><select id="f-dept" name="dept"><option value="">Select Department</option><option>Computer Science</option><option>Electronics & Communication</option><option>MCA</option><option>Mechanical Engineering</option><option>Civil Engineering</option><option>Management Studies</option><option>Other</option></select><span class="field-error">Please select your department</span></div>
+                <div class="form-group"><label>Current Occupation</label><input type="text" name="occupation" placeholder="Job title / Role"></div>
+                <div class="form-group"><label>Organization / Company</label><input type="text" name="org" placeholder="Where you work"></div>
+              </div>
+            </div>
+            <div class="form-section">
+              <div class="form-section-title">Attendance Confirmation</div>
+              <div class="form-grid full">
+                <div class="form-group"><label>Will you attend? *</label><div class="radio-group" id="attend-group"><label class="radio-opt"><input type="radio" name="attend" value="Yes"> Yes, definitely</label><label class="radio-opt"><input type="radio" name="attend" value="Maybe"> Maybe</label><label class="radio-opt"><input type="radio" name="attend" value="No"> Can't make it</label></div></div>
+                <div class="form-group"><label>Attending Fest Days (16–17 April)?</label><div class="radio-group" id="fest-group"><label class="radio-opt"><input type="radio" name="festAttend" value="Yes"> Yes</label><label class="radio-opt"><input type="radio" name="festAttend" value="No"> No</label><label class="radio-opt"><input type="radio" name="festAttend" value="Maybe"> Maybe</label></div></div>
+                <div class="form-group"><label>Attending Alumni Meet (18 April)?</label><div class="radio-group" id="alumni-group"><label class="radio-opt"><input type="radio" name="alumniAttend" value="Yes"> Yes</label><label class="radio-opt"><input type="radio" name="alumniAttend" value="No"> No</label><label class="radio-opt"><input type="radio" name="alumniAttend" value="Maybe"> Maybe</label></div></div>
+              </div>
+            </div>
+            <div class="form-section">
+              <div class="form-section-title">Logistics & Preferences</div>
+              <div class="form-grid">
+                <div class="form-group"><label>Accompanying Persons</label><select name="accompany"><option>None (Coming alone)</option><option>Spouse</option><option>Family</option><option>Friends</option><option>Multiple groups</option></select></div>
+                <div class="form-group"><label>Number of Guests</label><select name="guests"><option value="0">0 (Just me)</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4+</option></select></div>
+                <div class="form-group"><label>Accommodation Required?</label><select name="accommodation"><option value="No">No, I'll arrange</option><option value="Yes">Yes, please arrange</option></select></div>
+                <div class="form-group"><label>Interested in Performing?</label><select name="performing"><option value="No">No</option><option value="Yes">Yes, I'd love to!</option></select></div>
+              </div>
+              <div class="form-grid full" style="margin-top:1rem;"><div class="form-group"><label>A Memory or Message (optional)</label><textarea name="message" placeholder="Share a fond memory from BIAS, or leave a message for your batchmates…"></textarea></div></div>
+            </div>
+            <div class="step-nav">
+              <button type="button" class="btn-next" onclick="goToStep2()">Continue to Payment →</button>
+            </div>
+          </div>
+
+          <!-- ══ STEP 2: Pay & Verify ══ -->
+          <div class="form-step" id="step2">
+            <div class="payment-gate">
+              <div class="payment-gate-header">
+                <div><h3>Pay Registration Fee</h3><p>Scan · Pay · Upload screenshot · Enter Transaction ID</p></div>
+                <div class="amount-badge">₹100</div>
+              </div>
+              <div class="payment-gate-body">
+
+                <!-- QR + Steps -->
+                <div class="qr-section">
+                  <div class="qr-image-wrap">
+                    <img src="qr.jpeg" alt="UPI QR Code" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                    <div class="qr-missing"><span>📷</span>Add your<br><strong>qr.png</strong><br>to folder</div>
+                  </div>
+                  <div class="qr-instructions">
+                    <h4>How to Pay</h4>
+                    <ul class="qr-steps">
+                      <li><div class="qr-step-num">1</div><span>Open <strong>GPay, PhonePe</strong> or any UPI app</span></li>
+                      <li><div class="qr-step-num">2</div><span>Scan the QR and pay exactly <strong>₹100</strong></span></li>
+                      <li><div class="qr-step-num">3</div><span>Take a <strong>screenshot</strong> of the success screen</span></li>
+                      <li><div class="qr-step-num">4</div><span>Copy the <strong>Transaction ID</strong> from the receipt</span></li>
+                      <li><div class="qr-step-num">5</div><span>Upload screenshot + enter Transaction ID below</span></li>
+                    </ul>
+                  </div>
+                </div>
+
+                <!-- Txn ID + Screenshot -->
+                <div class="payment-proof">
+                  <div class="form-group" id="grp-txn">
+                    <label>UPI Transaction ID *</label>
+                    <input type="text" id="f-txn" name="upiTxnId" placeholder="e.g. 423812345678" oninput="updateSubmitBtn()">
+                    <span class="field-error">Please enter the Transaction ID</span>
+                  </div>
+                  <div class="form-group">
+                    <label>Payment Screenshot *</label>
+                    <div class="upload-area" id="uploadArea">
+                      <input type="file" id="f-screenshot" accept="image/*" onchange="handleScreenshot(this)">
+                      <div id="uploadDefault">
+                        <div class="upload-icon">📎</div>
+                        <div class="upload-label"><strong>Upload Screenshot</strong>Tap to choose image</div>
+                      </div>
+                      <img id="uploadPreview" class="upload-preview" alt="Payment proof">
+                      <div class="upload-success" id="uploadSuccess">✅ Screenshot uploaded!</div>
+                    </div>
+                    <span id="screenshot-error">Please upload your payment screenshot</span>
+                  </div>
+                </div>
+
+                <!-- Refund Policy -->
+                <div class="refund-policy">
+                  <h4>📋 Refund Policy</h4>
+                  <ul>
+                    <li>₹100 fee is refundable only upon attending Alumni Meet on 18 April 2026.</li>
+                    <li>Refund processed after attendance verification at the venue.</li>
+                    <li>Non-attendance = non-refundable. No exceptions.</li>
+                    <li>Refunds credited within 7 working days post-event.</li>
+                  </ul>
+                </div>
+
+                <!-- Consent -->
+                <label class="consent-check">
+                  <input type="checkbox" id="consentCheck" onchange="updateSubmitBtn()">
+                  <span>I have paid ₹100 via UPI and I understand this fee is refundable <strong>only upon physically attending</strong> the Alumni Meet on 18 April 2026. I agree to the refund policy.</span>
+                </label>
+
+                <div class="step-nav">
+                  <button type="button" class="btn-back" onclick="goToStep(1)">← Back</button>
+                  <button type="submit" class="btn-submit" id="submitBtn" disabled>✓ Submit Registration</button>
+                </div>
+                <div id="formError" style="
+                  display:none;
+                  margin-top:12px;
+                  padding:12px;
+                  border:1px solid #dc2626;
+                  background:#fee2e2;
+                  color:#991b1b;
+                  font-size:0.85rem;
+                  border-radius:4px;
+                ">
+                  ❌ Something went wrong. Please try again or contact  
+                  <strong>karankiroula12@gmail.com</strong>
+                </div>
+                <p class="submit-note">Your entry will be marked <strong>Pending Verification</strong> until we confirm your payment · Usually within 24 hours</p>
+              </div>
+            </div>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONFIRMATION -->
+<section id="confirmation">
+  <div class="confirm-card">
+    <div class="confirm-icon">🎉</div>
+    <div class="pending-tag">⏳ Pending Payment Verification</div>
+    <h2>You're <em>Registered!</em></h2>
+    <p>Thank you! Your registration and payment proof have been received successfully.</p>
+    <p>We will verify your UPI payment within <strong>24 hours</strong> and send confirmation to your email.</p>
+    <div class="confirm-id" id="confirmId">BIAS-2026-0001</div>
+    <span class="confirm-reg-label">Registration ID — save this for reference</span>
+    <div class="confirm-steps">
+      <h4>What Happens Next</h4>
+      <ul>
+        <li>We cross-check your Transaction ID in our UPI app</li>
+        <li>You receive a confirmation email once payment is verified</li>
+        <li>Show your Registration ID at the venue on 18 April 2026</li>
+        <li>Your ₹100 refund is processed after attendance is marked</li>
+      </ul>
+    </div>
+    <a href="#" onclick="resetForm()" class="btn-primary" style="margin-top:1rem;display:inline-flex;">← Back to Website</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-brand-name">BIAS <span>Alumni Meet 2026</span></div>
+      <p>Birla Institute of Applied Sciences, Bhimtal, Uttarakhand.<br>Reconnecting alumni. Celebrating legacy.</p>
+      <div class="social-links" style="margin-top:1.5rem;"><a href="#">Instagram</a><a href="#">LinkedIn</a><a href="#">Facebook</a><a href="#">WhatsApp</a></div>
+    </div>
+    <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="#about">About the Event</a></li><li><a href="#timeline">Schedule</a></li><li><a href="#why">Why Attend</a></li><li><a href="#gallery">Memories</a></li><li><a href="#register">Register</a></li></ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul><li><a href="mailto:alumni@bias.edu.in">alumni@bias.edu.in</a></li><li><a href="tel:+911234567890">+91 12345 67890</a></li><li><a href="#">BIAS, Bhimtal – 263136</a></li><li><a href="#">Uttarakhand, India</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Birla Institute of Applied Sciences. Alumni Meet 2026.</p>
+    <p>Designed with ♥ for the BIAS Alumni Community</p>
+  </div>
+</footer>
+
+<script>
+
+// ── PASTE YOUR GOOGLE APPS SCRIPT URL BELOW ──
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbz8mMPPtIh_L7tjjMIOkZxwC6vuWFWOMVp9uSfrVft7AER_5SKJcjLrkjnZ-jyJfhNN/exec';
+
+let screenshotUploaded = false;
+
+// NAV SCROLL
+window.addEventListener('scroll', () => document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60));
+
+// COUNTDOWN
+function updateCountdown() {
+  const diff = new Date('2026-04-18T09:00:00') - new Date();
+  if (diff <= 0) { ['cd-days','cd-hours','cd-mins','cd-secs'].forEach(id => document.getElementById(id).textContent='00'); return; }
+  document.getElementById('cd-days').textContent   = String(Math.floor(diff/86400000)).padStart(2,'0');
+  document.getElementById('cd-hours').textContent  = String(Math.floor(diff%86400000/3600000)).padStart(2,'0');
+  document.getElementById('cd-mins').textContent   = String(Math.floor(diff%3600000/60000)).padStart(2,'0');
+  document.getElementById('cd-secs').textContent   = String(Math.floor(diff%60000/1000)).padStart(2,'0');
+}
+updateCountdown(); setInterval(updateCountdown, 1000);
+
+// RADIO GROUPS
+document.querySelectorAll('.radio-group').forEach(group => {
+  group.querySelectorAll('.radio-opt').forEach(opt => {
+    opt.addEventListener('click', () => {
+      group.querySelectorAll('.radio-opt').forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+      opt.querySelector('input').checked = true;
+    });
+  });
+});
+
+// STEP NAVIGATION
+function goToStep(n) {
+  document.querySelectorAll('.form-step').forEach((s, i) => s.classList.toggle('active', i+1===n));
+  [1,2,3].forEach(i => {
+    const si = document.getElementById('si-'+i);
+    const sn = document.getElementById('sn-'+i);
+    si.classList.remove('active','done');
+    if (i < n)  { si.classList.add('done');   sn.textContent = '✓'; }
+    if (i === n){ si.classList.add('active');  sn.textContent = i; }
+    if (i > n)  { sn.textContent = i; }
+  });
+  setTimeout(() => document.getElementById('register').scrollIntoView({behavior:'smooth',block:'start'}), 100);
+}
+
+function goToStep2() {
+  let valid = true;
+  const checks = [
+    { id:'f-name',  grp:'grp-name',  ok: v => v.trim().length > 1 },
+    { id:'f-email', grp:'grp-email', ok: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) },
+    { id:'f-phone', grp:'grp-phone', ok: v => v.trim().length > 5 },
+    { id:'f-city',  grp:'grp-city',  ok: v => v.trim().length > 0 },
+    { id:'f-batch', grp:'grp-batch', ok: v => v.trim().length > 0 },
+    { id:'f-dept',  grp:'grp-dept',  ok: v => v !== '' },
+  ];
+  checks.forEach(({ id, grp, ok }) => {
+    const val = document.getElementById(id).value;
+    const pass = ok(val);
+    document.getElementById(grp).classList.toggle('has-error', !pass);
+    if (!pass) valid = false;
+  });
+  if (!valid) {
+    document.querySelector('#step1 .has-error input, #step1 .has-error select')?.focus();
+    return;
+  }
+  goToStep(2);
+}
+
+// SCREENSHOT UPLOAD
+function handleScreenshot(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    document.getElementById('uploadPreview').src = e.target.result;
+    document.getElementById('uploadPreview').style.display = 'block';
+    document.getElementById('uploadSuccess').style.display = 'block';
+    document.getElementById('uploadDefault').style.display = 'none';
+    document.getElementById('uploadArea').classList.add('uploaded');
+    document.getElementById('screenshot-error').style.display = 'none';
+    screenshotUploaded = true;
+    updateSubmitBtn();
+  };
+  reader.readAsDataURL(file);
+}
+
+// ENABLE SUBMIT — all 3 conditions must be met
+function updateSubmitBtn() {
+  const consent  = document.getElementById('consentCheck').checked;
+  const txn      = document.getElementById('f-txn').value.trim().length > 4;
+  const shot     = screenshotUploaded;
+  document.getElementById('submitBtn').disabled = !(consent && txn && shot);
+}
+
+// FORM SUBMIT → GOOGLE SHEETS
+async function handleSubmit(e) {
+  e.preventDefault();
+
+  document.getElementById('formError').style.display = 'none';
+
+  const txn = document.getElementById('f-txn').value.trim();
+  if (!txn) {
+    document.getElementById('grp-txn').classList.add('has-error');
+    return;
+  }
+
+  if (!screenshotUploaded) {
+    document.getElementById('screenshot-error').style.display = 'block';
+    return;
+  }
+
+  const form = e.target;
+  const regId = 'BIAS-2026-' + Math.floor(1000 + Math.random() * 9000);
+
+  const payload = {
+    regId,
+    name: form.name.value,
+    email: form.email.value,
+    phone: form.phone.value,
+    city: form.city.value,
+    batch: form.batch.value,
+    dept: form.dept.value,
+    occupation: form.occupation.value,
+    org: form.org.value,
+    attend: form.attend?.value || '',
+    festAttend: form.festAttend?.value || '',
+    alumniAttend: form.alumniAttend?.value || '',
+    accompany: form.accompany.value,
+    guests: form.guests.value,
+    accommodation: form.accommodation.value,
+    performing: form.performing.value,
+    message: form.message.value,
+    upiTxnId: txn,
+    screenshot: document.getElementById('uploadPreview').src || ''
+  };
+
+  const btn = document.getElementById('submitBtn');
+  btn.textContent = 'Submitting...';
+  btn.disabled = true;
+
+  try {
+    await fetch(SHEET_URL, {
+      method: 'POST',
+      mode: 'no-cors', // ✅ required
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(payload)
+    });
+
+    // ✅ Assume success
+    showConfirmation(regId);
+
+  } catch (err) {
+    console.error(err);
+    showErrorMessage();
+
+    btn.textContent = '✓ Submit Registration';
+    btn.disabled = false;
+  }
+}
+
+// SHOW CONFIRMATION
+function showConfirmation(regId) {
+  document.getElementById('register').style.display = 'none';
+  document.getElementById('confirmation').classList.add('visible');
+  document.getElementById('confirmId').textContent = regId;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// RESET
+function resetForm() {
+  document.getElementById('register').style.display = '';
+  document.getElementById('confirmation').classList.remove('visible');
+  document.getElementById('regForm').reset();
+  screenshotUploaded = false;
+  document.getElementById('submitBtn').disabled = true;
+  document.getElementById('submitBtn').textContent = '✓ Submit Registration';
+  document.getElementById('uploadPreview').style.display = 'none';
+  document.getElementById('uploadSuccess').style.display = 'none';
+  document.getElementById('uploadDefault').style.display = 'block';
+  document.getElementById('uploadArea').classList.remove('uploaded');
+  document.getElementById('screenshot-error').style.display = 'none';
+  document.querySelectorAll('.radio-opt').forEach(o => o.classList.remove('selected'));
+  document.querySelectorAll('.has-error').forEach(o => o.classList.remove('has-error'));
+  goToStep(1);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  return false;
+}
+
+// SCROLL ANIMATIONS
+new IntersectionObserver((entries) => {
+  entries.forEach(el => { if (el.isIntersecting) el.target.classList.add('visible'); });
+}, { threshold: 0.1 }).observe && document.querySelectorAll('.fade-in-up').forEach(el => {
+  new IntersectionObserver(([e]) => { if(e.isIntersecting) el.classList.add('visible'); }, {threshold:0.1}).observe(el);
+});
+
+// HAMBURGER
+document.getElementById('hamBtn').addEventListener('click', () => {
+  const links = document.querySelector('.nav-links');
+  links.style.display = links.style.display === 'flex' ? '' :
+    (links.style.cssText = 'display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(247,245,240,0.98);padding:1.5rem 2rem;gap:1.2rem;border-bottom:1px solid rgba(0,0,0,0.08);', 'flex');
+});
+
+// MUSIC
+window.addEventListener('load', () => {
+  const music = document.getElementById('bgMusic');
+  if (!music) return;
+  music.volume = 0.35;
+  music.play().catch(() => document.addEventListener('click', () => music.play(), { once: true }));
+  window.toggleMusic = () => {
+    const btn = document.getElementById('musicBtn');
+    music.muted = !music.muted;
+    btn.textContent = music.muted ? '🔇 Muted' : '🎵 Music';
+  };
+});
+function showErrorMessage() {
+  document.getElementById('formError').style.display = 'block';
+}
+</script>
+</body>
+</html>
